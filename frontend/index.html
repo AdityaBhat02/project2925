@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Attrition & Layoff Prediction</title>
+
+    <style>
+        /* ---------- GENERAL ---------- */
+        body {
+            margin: 0;
+            font-family: Arial, Helvetica, sans-serif;
+            background-color: #f3f6ff;
+        }
+
+        /* ---------- NAVBAR ---------- */
+        .navbar {
+            background: #1e3a8a;
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-left a,
+        .nav-right a {
+            color: #fff;
+            text-decoration: none;
+            margin: 0 15px;
+            font-size: 16px;
+        }
+
+        .nav-left a:hover,
+        .nav-right a:hover {
+            text-decoration: underline;
+        }
+
+        .logo {
+            font-size: 20px;
+            font-weight: bold;
+        }
+
+        /* ---------- HERO SECTION ---------- */
+        .hero {
+            text-align: center;
+            padding: 80px 20px;
+        }
+
+        .hero-content h1 {
+            font-size: 36px;
+            color: #1e3a8a;
+            margin-bottom: 15px;
+        }
+
+        
+        .hero-content p {
+            font-size: 18px;
+            color: #444;
+            max-width: 700px;
+            margin: 0 auto 40px;
+        }
+
+        /* ---------- CARD BOXES ---------- */
+        .features {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+            margin-bottom: 40px;
+        }
+
+        .card {
+            background: #fff;
+            width: 300px;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+
+        .card h2 {
+            color: #1e3a8a;
+            margin-bottom: 10px;
+        }
+
+        /* ---------- BUTTON ---------- */
+        .button {
+            padding: 14px 28px;
+            background: #1e3a8a;
+            color: white;
+            border-radius: 6px;
+            font-size: 18px;
+            text-decoration: none;
+        }
+
+        .button:hover {
+            background: #153172;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <div class="nav-left">
+            <a href="index.html" class="logo">Home</a>
+            <a href="attrition.html">Attrition</a>
+            <a href="layoff.html">Layoff</a>
+        </div>
+
+        <div class="nav-right">
+            <a href="signin.html">Sign In</a>
+            <a href="signup.html">Sign Up</a>
+            <a href="#" onclick="logout()">Logout</a>
+        </div>
+    </nav>
+
+    <!-- HOME PAGE -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Attrition & Layoff Prediction System</h1>
+            <p>
+                This platform uses Machine Learning to predict the likelihood of 
+                employee <b>attrition and layoffs</b>, helping organizations and employees 
+                make better decisions.
+            </p>
+
+            <div class="features">
+                <div class="card">
+                    <h2>Attrition Prediction</h2>
+                    <p>Predict whether an employee is likely to resign depending on workplace factors.</p>
+                </div>
+
+                <div class="card">
+                    <h2>Layoff Prediction</h2>
+                    <p>Estimate the risk of layoffs based on organizational and market indicators.</p>
+                </div>
+            </div>
+
+            <a href="signin.html" class="button">Get Started</a>
+        </div>
+    </section>
+
+</body>
+</html>

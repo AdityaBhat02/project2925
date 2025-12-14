@@ -1,0 +1,327 @@
+/* frontend/style.css */
+
+/* ------------------------- NAVBAR ------------------------- */
+.navbar {
+    background: #1e3a8a;
+    color: white;
+    padding: 15px 25px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.nav-left a, .nav-right a {
+    color: white;
+    text-decoration: none;
+    margin: 0 15px;
+    font-weight: bold;
+    font-size: 16px;
+}
+
+.nav-left a:hover, .nav-right a:hover {
+    text-decoration: underline;
+}
+
+.active {
+    text-decoration: underline;
+}
+
+/* ------------------------- PAGE CONTENT ------------------------- */
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f6f8;
+    margin: 0;
+    padding: 0;
+}
+
+.container {
+    max-width: 700px;        /* keeps content inside box */
+    margin: 50px auto;
+    padding: 30px;
+    background-color: #fff;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    border-radius: 10px;
+    text-align: center;
+}
+
+h1 {
+    text-align: center;
+    color: #1e3a8a;
+    margin-bottom: 25px;
+}
+
+/* ------------------------- TABS (Multi/Single) ------------------------- */
+.tab-container {
+    margin-top: 25px;
+}
+
+.tab {
+    padding: 10px 25px;
+    border: 2px solid #1e3a8a;
+    color: #1e3a8a;
+    text-decoration: none;
+    border-radius: 6px;
+    font-weight: bold;
+    margin: 0 12px;
+    cursor: pointer;
+    display: inline-block;
+    transition: 0.3s;
+}
+
+.tab:hover {
+    background: #1e3a8a;
+    color: white;
+}
+
+.tab.active {
+    background: #1e3a8a;
+    color: white;
+}
+
+/* ------------------------- SECTION ANIMATION ------------------------- */
+.section {
+    animation: fadeSlide 0.4s ease;
+}
+
+@keyframes fadeSlide {
+    from { opacity: 0; transform: translateY(15px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ------------------------- FORM CONTAINER ------------------------- */
+.form-container {
+    width: 100%;
+    max-width: 100%;
+    margin: 30px auto;
+    background: #ffffff;
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 0 12px rgba(0,0,0,0.1);
+    box-sizing: border-box;
+    text-align: center;
+}
+
+.form-container input[type="file"] {
+    width: 100%;
+    padding: 10px;
+    margin: 12px 0;
+    border: 1px solid #aaa;
+    border-radius: 5px;
+    box-sizing: border-box;
+}
+
+/* ------------------------- BUTTON GROUP ------------------------- */
+.btn-group {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 15px;
+}
+
+.btn-group button {
+    padding: 8px 14px;      /* smaller padding */
+    font-weight: bold;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    color: white;
+    background: #1e3a8a;
+    transition: background 0.2s;
+    width: auto;             /* fit content */
+    min-width: 90px;         /* optional minimum size */
+}
+
+.btn-group button:hover {
+    background: #162d67;
+}
+
+.refresh {
+    background: #ff3838 !important;
+}
+
+.refresh:hover {
+    background: #c82323 !important;
+}
+
+/* ------------------------- TABLE VIEW BOX ------------------------- */
+.table-box {
+    margin-top: 20px;
+    max-height: 420px;
+    overflow-x: auto;
+    overflow-y: auto;
+    border: 1px solid #1e3a8a;
+    padding: 8px;
+    border-radius: 8px;
+    background: #ffffff;
+    box-sizing: border-box;
+}
+
+.table-box table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.table-box th {
+    background: #1e3a8a;
+    color: white;
+    padding: 8px;
+    border: 1px solid #ddd;
+    text-align: left;
+    position: sticky;
+    top: 0;
+}
+
+.table-box td {
+    padding: 8px;
+    border: 1px solid #ddd;
+    word-break: break-word;
+    font-size: 13px;
+}
+
+.table-box tr:nth-child(even) td {
+    background: #f8f8f8;
+}
+
+/* multiResult styling */
+#multiResult p {
+    margin-top: 12px;
+}
+
+/* ------------------------- SINGLE USER INPUT FORM ------------------------- */
+.single-form {
+    width: 100%;
+    max-width: 700px;
+    margin: 35px auto;
+    background: white;
+    padding: 28px;
+    border-radius: 8px;
+    box-shadow: 0 0 10px #0003;
+    animation: fadeSlide 0.4s ease;
+}
+
+.single-form label {
+    display: block;
+    text-align: left;
+    font-weight: bold;
+    margin: 10px 0 5px;
+    color: #1e3a8a;
+}
+
+.single-form select,
+.single-form input[type="number"],
+.single-form input[type="text"] {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #aaa;
+    border-radius: 6px;
+    margin-bottom: 14px;
+    font-size: 15px;
+}
+
+/* prediction button */
+.predict-btn {
+    width: 100%;
+    padding: 12px;
+    font-size: 17px;
+    font-weight: bold;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    background: #1e3a8a;
+    color: white;
+    transition: 0.2s;
+}
+
+.predict-btn:hover {
+    background: #162d67;
+}
+
+/* message box result */
+.single-result {
+    margin-top: 20px;
+    font-size: 20px;
+    font-weight: bold;
+    padding: 15px;
+    border-radius: 7px;
+}
+
+.result-yes {
+    color: #d9534f;
+    background: #ffe5e5;
+}
+
+.result-no {
+    color: #1e7e34;
+    background: #e6ffe8;
+}
+
+/* ------------------------- GENERAL FORM ELEMENTS ------------------------- */
+label {
+    display: block;
+    margin-top: 15px;
+    font-weight: bold;
+}
+
+input[type="number"],
+select {
+    width: 100%;
+    padding: 10px;
+    margin-top: 5px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    box-sizing: border-box;
+}
+
+button {
+    margin-top: 20px;
+    width: 100%;
+    padding: 12px;
+    background-color: #1e3a8a;
+    color: white;
+    font-size: 16px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    background-color: #0f2a66;
+}
+
+.result-box {
+    margin-top: 20px;
+    padding: 15px;
+    border-radius: 8px;
+    background-color: #e0e7ff;
+    font-weight: bold;
+    text-align: center;
+}
+
+.error {
+    color: red;
+}
+
+.result-box {
+    margin-top: 20px;
+    font-size: 20px;
+    font-weight: bold;
+    text-align: center;
+    padding: 12px;
+    border-radius: 8px;
+}
+
+.success {
+    color: green;
+}
+
+.warning {
+    color: red;
+}
+
+.error {
+    color: darkred;
+}
+
+

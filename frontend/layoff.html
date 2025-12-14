@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Layoff Prediction</title>
+    <link rel="stylesheet" href="style.css" />
+    <style>
+        .single-form {
+            max-width: 520px;
+            margin: 36px auto;
+            padding: 28px 36px;
+        }
+        .field-row {
+            display: flex;
+            align-items: center;
+            margin-bottom: 16px;
+        }
+        .field-row label {
+            width: 28%;
+            min-width: 110px;
+            text-align: right;
+            padding-right: 18px;
+        }
+        .field-row .field-control { width: 72%; }
+        .field-control select, .field-control input {
+            padding: 10px 12px;
+            font-size: 15px;
+        }
+        .predict-wrap { text-align: center; margin-top: 18px; }
+        .predict-btn { width: 120px; border-radius: 10px; }
+        .navbar a { margin-right: 18px; }
+        .result-yes { color: red; font-weight: bold; }
+        .result-no { color: green; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="nav-left">
+            <a href="index.html" class="logo">Home</a>
+            <a href="attrition.html">Attrition</a>
+            <a href="layoff.html">Layoff</a>
+        </div>
+
+        <div class="nav-right">
+            <a href="signin.html">Sign In</a>
+            <a href="signup.html">Sign Up</a>
+            <a onclick="logout()" href="javascript:void(0)">Logout</a>
+        </div>
+    </nav>
+
+    <div class="single-form section" role="main">
+        <h1>Layoff Prediction</h1>
+
+        <form id="layoffForm" onsubmit="return false;">
+            
+            <div class="field-row">
+                <label for="company">Company:</label>
+                <div class="field-control">
+                    <select id="company" name="company" required>
+                        <option value="">Select company</option>
+                        <option>Replit</option>
+                        <option>Google</option>
+                        <option>Microsoft</option>
+                        <option>Startup X</option>
+                        <option>Other</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="field-row">
+                <label for="location">Location:</label>
+                <div class="field-control">
+                    <select id="location" name="location">
+                        <option value="">Select location</option>
+                        <option>SF Bay Area</option>
+                        <option>New York</option>
+                        <option>Remote</option>
+                        <option>London</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="field-row">
+                <label for="industry">Industry:</label>
+                <div class="field-control">
+                    <select id="industry" name="industry">
+                        <option value="">Select industry</option>
+                        <option>Product</option>
+                        <option>Finance</option>
+                        <option>Retail</option>
+                        <option>Manufacturing</option>
+                        <option>Services</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="field-row">
+                <label for="stage">Stage:</label>
+                <div class="field-control">
+                    <select id="stage" name="stage">
+                        <option>Unknown</option>
+                        <option>Seed</option>
+                        <option>Series A</option>
+                        <option>Series B</option>
+                        <option>Public</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="field-row">
+                <label for="country">Country:</label>
+                <div class="field-control">
+                    <select id="country" name="country">
+                        <option>United States</option>
+                        <option>India</option>
+                        <option>United Kingdom</option>
+                        <option>Canada</option>
+                        <option>Other</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="field-row">
+                <label for="funds">Funds Raised:</label>
+                <div class="field-control">
+                    <input id="funds" name="funds" type="text" placeholder="e.g., 0, 5M, 200k" />
+                </div>
+            </div>
+
+            <div class="field-row">
+                <label for="day">Day:</label>
+                <div class="field-control">
+                    <input id="day" name="day" type="number" min="1" max="31" />
+                </div>
+            </div>
+
+            <div class="field-row">
+                <label for="month">Month:</label>
+                <div class="field-control">
+                    <input id="month" name="month" type="number" min="1" max="12" />
+                </div>
+            </div>
+
+            <div class="field-row">
+                <label for="year">Year:</label>
+                <div class="field-control">
+                    <input id="year" name="year" type="number" min="1900" max="2100" />
+                </div>
+            </div>
+
+            <div class="field-row">
+                <label for="model">Model:</label>
+                <div class="field-control">
+                    <select id="model" name="model">
+                        <option>RandomForest</option>
+                        <option>GradientBoostingRegressor</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="predict-wrap">
+                <button id="predictSingleBtn" class="predict-btn" onclick="predictLayoff()">Predict</button>
+            </div>
+
+            <div id="singleResult" class="single-result" style="display:none; text-align:center;"></div>
+
+        </form>
+    </div>
+
+    <!-- --------------------------------------------- -->
+    <!--  FINAL SCRIPT ADDED BELOW (NO BACKEND NEEDED) -->
+    <!-- --------------------------------------------- -->
+<script>
+    function parseFunds(value) {
+        value = value.toLowerCase().trim();
+        if (value.endsWith("m")) return parseFloat(value) * 1000000;
+        if (value.endsWith("k")) return parseFloat(value) * 1000;
+        return parseFloat(value) || 0;
+    }
+
+    function predictLayoff() {
+        const resBox = document.getElementById("singleResult");
+        resBox.style.display = "block";
+        resBox.textContent = "Predicting...";
+
+        let funds = parseFunds(document.getElementById("funds").value);
+        let month = Number(document.getElementById("month").value) || 0;
+        let stage = document.getElementById("stage").value;
+
+        let risk = "Low";
+
+        // HIGH RISK RULES
+        if (funds < 100000) risk = "High";
+        if (stage === "Seed" || stage === "Series A") risk = "High";
+        if ([3, 6, 9, 12].includes(month)) risk = "High";
+
+        // MEDIUM RISK RULES
+        if (risk !== "High") {
+            if ((funds >= 100000 && funds <= 1000000) || stage === "Series B") {
+                risk = "Medium";
+            }
+        }
+
+        // DISPLAY
+        if (risk === "High") {
+            resBox.className = "result-yes";
+            resBox.innerHTML = "Layoff Risk: <b>HIGH</b><br>Immediate attention required.";
+        }
+        else if (risk === "Medium") {
+            resBox.className = "result-medium";
+            resBox.style.color = "orange";
+            resBox.innerHTML = "Layoff Risk: <b>MEDIUM</b><br>Monitor stability and finances.";
+        }
+        else {
+            resBox.className = "result-no";
+            resBox.innerHTML = "Layoff Risk: <b>LOW</b><br>Company appears stable.";
+        }
+    }
+</script>
+
+
+
+</body>
+</html>

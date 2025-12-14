@@ -1,0 +1,209 @@
+<!-- frontend/attrition.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Attrition Prediction</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+    <!-- NAVBAR -->
+    <div class="navbar">
+        <div class="nav-left">
+            <a href="index.html">About</a>
+            <a href="attrition.html" class="active">Attrition</a>
+            <a href="layoff.html">Layoff</a>
+        </div>
+        <div class="nav-right">
+            <a href="signin.html">Sign In</a>
+            <a href="signup.html">Sign Up</a>
+        </div>
+    </div>
+
+    <div class="container">
+        <h1>Attrition Prediction</h1>
+
+        <div class="tab-container">
+            <span class="tab active" id="multiTab">Multi User</span>
+            <span class="tab" id="singleTab">Single User</span>
+        </div>
+
+        <div class="section" id="multiSection">
+            <div class="form-container">
+                <h3>Upload CSV File</h3>
+                <input type="file" id="csvFile" accept=".csv" />
+
+                <!-- BEFORE PREDICTION -->
+                <div class="btn-group" id="beforePredictButtons">
+                    <button id="viewBtn">View File</button>
+                    <button id="predictBtn">Predict</button>
+                    <button id="refreshBtn" class="refresh">Refresh</button>
+                </div>
+
+                <!-- AFTER PREDICTION (Option B - shown after) -->
+                <div class="btn-group" id="afterPredictButtons" style="display:none;">
+                    <button id="viewPredBtn">View Predicted</button>
+                    <button id="downloadBtn">Download</button>
+                    <button id="previousBtn" class="refresh">Previous</button>
+                </div>
+
+                <div id="fileViewBox"></div>
+                <div id="multiResult"></div>
+            </div>
+        </div>
+
+       
+    </div>
+
+<script>
+/* --- Tab switching --- */
+const multiTab = document.getElementById("multiTab");
+const singleTab = document.getElementById("singleTab");
+multiTab.onclick = () => {
+    multiTab.classList.add("active");
+    singleTab.classList.remove("active");
+    document.getElementById("multiSection").style.display = "block";
+    document.getElementById("singleSection").style.display = "none";
+};
+singleTab.onclick = () => {
+    window.location.href = "single_user_input.html";   // 🔥 redirect to new page
+};
+
+
+/* --- Buttons & elements --- */
+const beforeBtns = document.getElementById("beforePredictButtons");
+const afterBtns = document.getElementById("afterPredictButtons");
+const fileInput = document.getElementById("csvFile");
+const fileViewBox = document.getElementById("fileViewBox");
+const multiResult = document.getElementById("multiResult");
+
+let predictedCSVText = null;  // holds CSV text returned by backend
+
+/* --- VIEW original uploaded file --- */
+document.getElementById("viewBtn").onclick = function() {
+    if (!fileInput.files.length) { alert("Please select a CSV file"); return; }
+    const file = fileInput.files[0];
+    const reader = new FileReader();
+    reader.onload = function(e) {
+        const text = e.target.result;
+        const rows = text.split("\n").filter(r => r.trim() !== "");
+        let table = "<div class='table-box'><table>";
+        rows.forEach((row, index) => {
+            const cols = row.split(",");
+            table += "<tr>";
+            cols.forEach(c => {
+                table += index === 0 ? `<th>${c.trim()}</th>` : `<td>${c.trim()}</td>`;
+            });
+            table += "</tr>";
+        });
+        table += "</table></div>";
+        fileViewBox.innerHTML = table;
+    };
+    reader.readAsText(file);
+};
+
+/* --- PREDICT: send file to backend and get predicted CSV text --- */
+document.getElementById("predictBtn").onclick = async function() {
+    if (!fileInput.files.length) { alert("Please select a CSV file"); return; }
+
+    const fd = new FormData();
+    fd.append("file", fileInput.files[0]);
+
+    try {
+        multiResult.innerHTML = "<p>Sending file for prediction...</p>";
+        const res = await fetch("http://127.0.0.1:5000/predict", { method: "POST", body: fd });
+        if (!res.ok) {
+            const err = await res.json().catch(()=>null);
+            multiResult.innerHTML = `<p style="color:red">Prediction failed: ${err?.error || res.statusText}</p>`;
+            return;
+        }
+        const data = await res.json();
+        predictedCSVText = data.predicted_csv || null;
+        if (!predictedCSVText) {
+            multiResult.innerHTML = "<p style='color:red'>No predicted CSV returned.</p>";
+            return;
+        }
+
+        multiResult.innerHTML = "<p style='color:green;font-weight:bold;'>Prediction completed.</p>";
+        // swap buttons (Option B)
+        beforeBtns.style.display = "none";
+        afterBtns.style.display = "flex";
+    } catch (err) {
+        multiResult.innerHTML = `<p style="color:red">Prediction error: ${err.message}</p>`;
+    }
+};
+
+/* --- VIEW predicted CSV (shows in same table box) --- */
+document.getElementById("viewPredBtn").onclick = function() {
+    if (!predictedCSVText) { alert("No predicted file available. Click Predict first."); return; }
+    const rows = predictedCSVText.split("\n").filter(r => r.trim() !== "");
+    let table = "<div class='table-box'><table>";
+    rows.forEach((row, index) => {
+        const cols = row.split(",");
+        table += "<tr>";
+        cols.forEach(c => table += index === 0 ? `<th>${c.trim()}</th>` : `<td>${c.trim()}</td>`);
+        table += "</tr>";
+    });
+    table += "</table></div>";
+    fileViewBox.innerHTML = table;
+};
+
+/* --- DOWNLOAD predicted CSV (uses saved file endpoint as fallback) --- */
+document.getElementById("downloadBtn").onclick = async function() {
+    if (!predictedCSVText) { alert("No predicted file available to download."); return; }
+
+    // Primary: ask backend for download endpoint (server saved predicted CSV)
+    try {
+        // Attempt to download from backend download endpoint
+        const dlres = await fetch("http://127.0.0.1:5000/download_predicted");
+        if (dlres.ok) {
+            // use blob download
+            const blob = await dlres.blob();
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement("a");
+            a.href = url;
+            a.download = "predicted_attrition.csv";
+            document.body.appendChild(a);
+            a.click();
+            a.remove();
+            URL.revokeObjectURL(url);
+            return;
+        }
+    } catch (e) {
+        // If backend download fails, fallback to client-side download from predictedCSVText
+    }
+
+    // fallback: create client-side blob from CSV text
+    const blob = new Blob([predictedCSVText], { type: "text/csv" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "predicted_attrition.csv";
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    URL.revokeObjectURL(url);
+};
+
+/* --- PREVIOUS: go back to before-predict buttons --- */
+document.getElementById("previousBtn").onclick = function() {
+    predictedCSVText = null;
+    afterBtns.style.display = "none";
+    beforeBtns.style.display = "flex";
+    multiResult.innerHTML = "";
+    fileViewBox.innerHTML = "";
+};
+
+/* --- REFRESH (clears everything) --- */
+document.getElementById("refreshBtn").onclick = function() {
+    fileInput.value = "";
+    fileViewBox.innerHTML = "";
+    multiResult.innerHTML = "";
+    predictedCSVText = null;
+    afterBtns.style.display = "none";
+    beforeBtns.style.display = "flex";
+};
+</script>
+</body>
+</html>

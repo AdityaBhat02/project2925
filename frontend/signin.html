@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign In</title>
+
+    <style>
+        body {
+            background: #eef2ff;
+            font-family: Arial, sans-serif;
+        }
+
+        .navbar {
+            background: #1e3a8a;
+            color: white;
+            padding: 15px 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-left a, .nav-right a {
+            margin: 0 18px;
+            color: white;
+            text-decoration: none;
+            font-size: 17px;
+            font-weight: bold;
+        }
+
+        .nav-left a:hover, .nav-right a:hover {
+            text-decoration: underline;
+        }
+
+        .form-container {
+            width: 370px;
+            margin: 60px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px #0003;
+            text-align: center;
+        }
+
+        .form-container h2 {
+            color: #1e3a8a;
+            margin-bottom: 20px;
+        }
+
+        .form-container input {
+            width: 92%;
+            padding: 12px;
+            margin: 8px 0;
+            border-radius: 5px;
+            border: 1px solid #bbb;
+        }
+
+        .form-container button {
+            width: 100%;
+            padding: 12px;
+            background: #1e3a8a;
+            color: white;
+            font-size: 17px;
+            font-weight: bold;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        .form-container button:hover {
+            background: #162d67;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <div class="nav-left">
+            <a href="index.html">Home</a>
+            <a href="attrition.html" onclick="return checkLogin()">Attrition</a>
+            <a href="layoff.html" onclick="return checkLogin()">Layoff</a>
+        </div>
+        <div class="nav-right">
+            <a href="signin.html" id="signInBtn">Sign In</a>
+            <a href="signup.html" id="signUpBtn">Sign Up</a>
+            <a href="#" onclick="logout()" id="logoutBtn" style="display:none;">Logout</a>
+        </div>
+    </nav>
+
+    <!-- LOGIN FORM -->
+    <div class="form-container">
+        <h2>Welcome Back</h2>
+
+        <form onsubmit="handleSignIn(event)">
+            <input type="email" id="email" placeholder="Enter Email" required>
+            <input type="password" id="password" placeholder="Enter Password" required>
+            <button type="submit">Sign In</button>
+        </form>
+
+        <p style="margin-top: 15px;">
+            New here?
+            <a href="signup.html" style="color: #1e3a8a; font-weight: bold;">Create Account</a>
+        </p>
+    </div>
+
+<script>
+    // LOGIN CHECK
+    function handleSignIn(event) {
+        event.preventDefault();
+
+        let storedEmail = localStorage.getItem("email");
+        let storedPassword = localStorage.getItem("password");
+
+        let email = document.getElementById("email").value;
+        let password = document.getElementById("password").value;
+
+        if (email === storedEmail && password === storedPassword) {
+            localStorage.setItem("isLoggedIn", "true");
+            alert("Login Successful!");
+            window.location.href = "index.html";
+        } else {
+            alert("Invalid email or password!");
+        }
+    }
+
+    // Page access restriction
+    function checkLogin() {
+        return localStorage.getItem("isLoggedIn") === "true";
+    }
+
+    // Logout
+    function logout() {
+        localStorage.removeItem("isLoggedIn");
+        alert("Logged out successfully!");
+        window.location.href = "signin.html";
+    }
+
+    // NAVBAR AUTO UPDATE
+    window.onload = function() {
+        let isLoggedIn = localStorage.getItem("isLoggedIn") === "true";
+        document.getElementById("logoutBtn").style.display = isLoggedIn ? "inline" : "none";
+        document.getElementById("signInBtn").style.display = isLoggedIn ? "none" : "inline";
+        document.getElementById("signUpBtn").style.display = isLoggedIn ? "none" : "inline";
+    }
+</script>
+
+</body>
+</html>

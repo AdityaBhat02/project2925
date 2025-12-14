@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up</title>
+
+    <style>
+        body {
+            background: #eef2ff;
+            font-family: Arial, sans-serif;
+        }
+
+        /* NAVBAR */
+        .navbar {
+            background: #1e3a8a;
+            color: white;
+            padding: 15px 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-left a, .nav-right a {
+            margin: 0 18px;
+            color: white;
+            text-decoration: none;
+            font-size: 17px;
+            font-weight: bold;
+        }
+
+        .nav-left a:hover, .nav-right a:hover {
+            text-decoration: underline;
+        }
+
+        /* SIGNUP BOX */
+        .form-container {
+            width: 370px;
+            margin: 60px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px #0003;
+            text-align: center;
+        }
+
+        .form-container h2 {
+            color: #1e3a8a;
+            margin-bottom: 20px;
+        }
+
+        .form-container input {
+            width: 92%;
+            padding: 12px;
+            margin: 8px 0;
+            border-radius: 5px;
+            border: 1px solid #bbb;
+        }
+
+        .form-container button {
+            width: 100%;
+            padding: 12px;
+            background: #1e3a8a;
+            color: white;
+            font-size: 17px;
+            font-weight: bold;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        .form-container button:hover {
+            background: #162d67;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <div class="nav-left">
+            <a href="index.html">Home</a>
+            <a href="attrition.html" onclick="return checkLogin()">Attrition</a>
+            <a href="layoff.html" onclick="return checkLogin()">Layoff</a>
+        </div>
+        <div class="nav-right">
+            <a href="signin.html">Sign In</a>
+            <a href="signup.html">Sign Up</a>
+            <a href="#" onclick="logout()">Logout</a>
+        </div>
+    </nav>
+
+    <!-- SIGN UP FORM -->
+    <div class="form-container">
+        <h2>Create Account</h2>
+
+        <form onsubmit="handleSignUp(event)">
+            <input type="text" id="username" placeholder="Enter Your Name" required>
+            <input type="email" id="email" placeholder="Enter Your Email" required>
+            <input type="password" id="password" placeholder="Create Password" required>
+            <button type="submit">Sign Up</button>
+        </form>
+
+        <p style="margin-top: 15px;">
+            Already have an account?
+            <a href="signin.html" style="color: #1e3a8a; font-weight: bold;">Sign In</a>
+        </p>
+    </div>
+
+<script>
+    // SIGN UP — Save user details
+    function handleSignUp(event) {
+        event.preventDefault();
+
+        localStorage.setItem("username", document.getElementById("username").value);
+        localStorage.setItem("email", document.getElementById("email").value);
+        localStorage.setItem("password", document.getElementById("password").value);
+
+        alert("Sign Up Successful!");
+        window.location.href = "signin.html";
+    }
+
+    // PROTECT PAGES UNTIL LOGIN DONE
+    function checkLogin() {
+        if (localStorage.getItem("isLoggedIn") === "true") {
+            return true;
+        } else {
+            alert("Please sign in first!");
+            return false;
+        }
+    }
+
+    // LOGOUT FUNCTION — WORKING 100%
+    function logout() {
+        localStorage.removeItem("isLoggedIn");  // logout
+        alert("Logged out successfully!");
+        window.location.href = "signin.html";
+    }
+</script>
+
+</body>
+</html>
